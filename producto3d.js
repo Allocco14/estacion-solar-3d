@@ -1,4 +1,4 @@
-// Render 3D del producto para la portada: caja de control (306 × 176 × 121 mm) y seguidor de 1 eje con el panel de 20 W.
+// Render 3D del producto para la portada: caja de control (366 × 236 × 131 mm) y seguidor de 1 eje con el panel de 40 W.
 // Modelo de presentación, no de ingeniería: las proporciones de la caja son las del diseño; las del panel y el soporte son indicativas.
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -83,7 +83,7 @@ function iniciar(host) {
   };
 
   // ── caja de control ──
-  const W = 0.306, H = 0.121, D = 0.176;
+  const W = 0.366, H = 0.131, D = 0.236;
   const caja = new THREE.Group();
   caja.position.set(-0.13, 0, 0.16);
   caja.rotation.y = 0.12;

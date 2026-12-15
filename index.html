@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solar Saver · Energía solar para cuando se va la luz</title>
-<meta name="description" content="Solar Saver: estación solar portátil con seguimiento del sol, batería de 84 Wh, luz LED, carga USB y un agente que reparte la energía y avisa en voz alta. Prototipo de DSE 2026-2, Universidad Nacional de Colombia.">
+<meta name="description" content="Solar Saver: estación solar portátil con seguimiento del sol, batería LiFePO₄ de 256 Wh, panel de 40 W, luz LED, carga USB y un agente que reparte la energía y avisa en voz alta. Prototipo de DSE 2026-2, Universidad Nacional de Colombia.">
 <meta name="theme-color" content="#0B0F14">
 <script>
   // Enlaces viejos a la simulación (?escenario=…) siguen funcionando.
@@ -66,10 +66,10 @@
   </div>
   <div class="in">
     <dl class="cifras">
-      <div><dt>Batería</dt><dd>84<small>Wh</small></dd><p>AGM 12 V 7 Ah</p></div>
-      <div><dt>Panel</dt><dd>20<small>W</small></dd><p>sigue al sol en un eje</p></div>
+      <div><dt>Batería</dt><dd>256<small>Wh</small></dd><p>LiFePO₄ 12,8 V 20 Ah</p></div>
+      <div><dt>Panel</dt><dd>40<small>W</small></dd><p>sigue al sol en un eje</p></div>
       <div><dt>Luz cada noche</dt><dd>4<small>h</small></dd><p>de 18:00 a 22:00, meta de diseño*</p></div>
-      <div><dt>Portátil</dt><dd>≤ 8<small>kg</small></dd><p>caja de 306 × 176 × 121 mm</p></div>
+      <div><dt>Portátil</dt><dd>≤ 8<small>kg</small></dd><p>caja de 366 × 236 × 131 mm</p></div>
     </dl>
   </div>
 </section>
@@ -192,9 +192,9 @@
     <h2>Ficha técnica.</h2>
     <div class="ficha-t">
       <dl><dt>Energía</dt>
-        <div><dt>Batería</dt><dd>AGM 12 V 7 Ah · 84 Wh (≈ 40 Wh útiles al 50 %)</dd></div>
-        <div><dt>Panel</dt><dd>20 W, 12 V</dd></div>
-        <div><dt>Generación</dt><dd>60–80 Wh/día con ~4 h de sol pico, antes de pérdidas</dd></div>
+        <div><dt>Batería</dt><dd>LiFePO₄ 12,8 V 20 Ah · ≈ 256 Wh nominales</dd></div>
+        <div><dt>Panel</dt><dd>40 W, 12 V</dd></div>
+        <div><dt>Generación</dt><dd>120–160 Wh/día con ~4 h de sol pico, antes de pérdidas</dd></div>
         <div><dt>Controlador</dt><dd>Controlador de carga solar con salida de carga</dd></div>
       </dl>
       <dl><dt>Salidas</dt>
@@ -210,16 +210,16 @@
       </dl>
       <dl><dt>Seguimiento y sensores</dt>
         <div><dt>Seguidor</dt><dd>1 eje este–oeste, servo MG996R</dd></div>
-        <div><dt>Sensores</dt><dd>2 LDR, potenciómetro del eje, INA226 (V e I), DS18B20 (temperatura)</dd></div>
+        <div><dt>Sensores</dt><dd>2 LDR, INA226 (V e I), DS18B20 (temperatura)</dd></div>
       </dl>
       <dl><dt>Protección</dt>
         <div><dt>Corte</dt><dd>Bajo voltaje en dos niveles: relé de la Pi y controlador de carga</dd></div>
         <div><dt>Fusible</dt><dd>10 A</dd></div>
       </dl>
       <dl><dt>Físico</dt>
-        <div><dt>Caja</dt><dd>306 × 176 × 121 mm, con asa</dd></div>
-        <div><dt>Masa</dt><dd>≤ 8 kg en total; la batería sola ≈ 2 kg</dd></div>
-        <div><dt>Materiales</dt><dd>$181.990 COP por unidad de prototipo</dd></div>
+        <div><dt>Caja</dt><dd>366 × 236 × 131 mm, MDF de 3 mm cortado con láser</dd></div>
+        <div><dt>Masa</dt><dd>≤ 8 kg en total (meta de diseño)</dd></div>
+        <div><dt>Materiales</dt><dd>$181.990 COP cotizados por unidad de prototipo</dd></div>
       </dl>
     </div>
     <p class="nota">* Valores de diseño del prototipo, tomados del <a href="requerimientos/">documento de requerimientos</a>. La autonomía de 4 h de lámpara con la Pi encendida toda la noche es la meta del REQNF 001 y se verificará en pruebas de 24–72 h al aire libre.</p>
@@ -233,10 +233,10 @@
     <h2>Lo que nos preguntan.</h2>
     <div class="faq">
       <details><summary>¿Necesita internet?</summary><p>No. La luz, el USB, la protección de la batería y el seguimiento del sol funcionan sin red. El agente también corre en la caja, sin internet. El Wi-Fi solo sirve para ver el panel en el celular, y funciona con el hotspot aunque el celular no tenga datos.</p></details>
-      <details><summary>¿Qué pasa si la batería se baja demasiado?</summary><p>Se corta sola, en dos niveles. Primero la Raspberry Pi apaga las cargas con un relé; si eso fallara, el controlador de carga corta por su cuenta. Así la batería AGM no se daña.</p></details>
-      <details><summary>¿Alcanza un día de sol para llenarla?</summary><p>Con unas 4 horas de sol pico, el panel entrega 60–80 Wh antes de pérdidas, más que los ≈ 40 Wh útiles de la batería. En días nublados el agente ajusta el consumo para que la luz alcance.</p></details>
+      <details><summary>¿Qué pasa si la batería se baja demasiado?</summary><p>Se corta sola, en dos niveles. Primero la Raspberry Pi apaga las cargas con un relé; si eso fallara, el controlador de carga corta por su cuenta. Así la batería no se daña.</p></details>
+      <details><summary>¿Alcanza un día de sol para llenarla?</summary><p>Con unas 4 horas de sol pico, el panel entrega 120–160 Wh antes de pérdidas: alcanza para la luz y los celulares de una noche, pero llenar la batería de 256 Wh desde vacía toma unos dos días de sol. En días nublados el agente ajusta el consumo para que la luz alcance.</p></details>
       <details><summary>¿La puedo controlar a mano?</summary><p>Siempre. Los interruptores del frente mandan sobre el agente: si quieres la luz encendida, se enciende.</p></details>
-      <details><summary>¿Cuánto cuesta? ¿Dónde la compro?</summary><p>Todavía no se vende: Solar Saver es un prototipo de la Universidad Nacional de Colombia. Los materiales cuestan $181.990 COP, dentro del tope de $200.000 del curso.</p></details>
+      <details><summary>¿Cuánto cuesta? ¿Dónde la compro?</summary><p>Todavía no se vende: Solar Saver es un prototipo de la Universidad Nacional de Colombia. Los materiales cotizados suman $181.990 COP, dentro del tope de $200.000 del curso.</p></details>
     </div>
   </div>
 </section>

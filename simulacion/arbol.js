@@ -52,24 +52,24 @@ const hoja = (id, modo, luz, usb, aceptar_celular, intervalo_min, hablar, texto)
 const nodo = (id, pregunta, prueba, si, no) => ({ id, pregunta, prueba, si, no });
 
 export const ARBOL = nodo('N1', '¿Está activo el corte por bajo voltaje?', (e) => !!e.corte_activo,
-  hoja('H1', 'AHORRO', 'APAGAR', 'BLOQUEADO', false, 60, true, 'La batería se agotó y las cargas están cortadas. Vuelven cuando el sol la recargue.'),
+  hoja('H1', 'AHORRO', 'APAGAR', 'BLOQUEADO', false, 60, true, 'La batería se descargó y todo quedó apagado para protegerla. Vuelve a funcionar cuando el sol la recargue.'),
   nodo('N2', '¿La temperatura de la batería está fuera de rango?', (e, p) => !(p.temp_min_c <= e.temp_bat_c && e.temp_bat_c <= p.temp_max_c),
-    hoja('H2', 'AHORRO', 'HORARIO', 'BLOQUEADO', false, 15, true, 'La batería está fuera de su temperatura segura. Se suspende la carga de celulares.'),
+    hoja('H2', 'AHORRO', 'HORARIO', 'BLOQUEADO', false, 15, true, 'La batería está muy caliente o muy fría. Por seguridad, por ahora no se cargan celulares.'),
     nodo('N3', '¿Es de día?', esDia,
       nodo('N4', '¿El panel da más que el consumo + excedente?', (e, p) => e.p_panel_w - e.p_cargas_w >= p.excedente_w,
-        hoja('H3', 'NORMAL', 'HORARIO', 'LIBRE', true, 15, false, 'Hay sol de sobra. Se pueden cargar celulares.'),
+        hoja('H3', 'NORMAL', 'HORARIO', 'LIBRE', true, 15, false, 'Hay buen sol. Pueden conectar sus celulares.'),
         nodo('N5', '¿El balance a la noche deja la holgura de un celular?', (e, p) => balanceNocheWh(e, p) >= p.margen_celular_wh,
-          hoja('H4', 'NORMAL', 'HORARIO', 'LIBRE', true, 15, false, 'Poco sol, pero la batería alcanza para la noche. Se puede cargar otro celular.'),
+          hoja('H4', 'NORMAL', 'HORARIO', 'LIBRE', true, 15, false, 'Hay poco sol, pero la batería alcanza para la noche. Todavía se puede cargar otro celular.'),
           nodo('N6', '¿El balance a la noche es positivo?', (e, p) => balanceNocheWh(e, p) >= 0,
-            hoja('H5', 'AHORRO', 'HORARIO', 'SOLO_CONECTADOS', false, 15, true, 'Hay poco sol. Se terminan los celulares conectados y no se aceptan más, para guardar la luz de la noche.'),
-            hoja('H6', 'AHORRO', 'HORARIO', 'BLOQUEADO', false, 15, true, 'Hay poco sol y la batería no alcanza para la noche. Se corta el USB para guardar la luz.')))),
+            hoja('H5', 'AHORRO', 'HORARIO', 'SOLO_CONECTADOS', false, 15, true, 'Hay poco sol. Los celulares conectados terminan de cargar, pero no se reciben más, para ahorrar energía para la luz de la noche.'),
+            hoja('H6', 'AHORRO', 'HORARIO', 'BLOQUEADO', false, 15, true, 'Hay poco sol y la batería no alcanza para la noche. Se apaga la carga de celulares para ahorrar energía para la luz.')))),
       nodo('N7', '¿El balance al amanecer deja la holgura de un celular?', (e, p) => balanceNocheWh(e, p) >= p.margen_celular_wh,
-        hoja('H7', 'NORMAL', 'HORARIO', 'LIBRE', true, 30, false, 'La energía alcanza hasta el amanecer. Se puede cargar otro celular.'),
+        hoja('H7', 'NORMAL', 'HORARIO', 'LIBRE', true, 30, false, 'Hay energía suficiente hasta mañana. Todavía se puede cargar otro celular.'),
         nodo('N8', '¿El balance al amanecer es positivo?', (e, p) => balanceNocheWh(e, p) >= 0,
-          hoja('H8', 'AHORRO', 'HORARIO', 'SOLO_CONECTADOS', false, 30, true, 'La energía alcanza para la luz, pero no para otro celular. Mejor guardarla para la noche.'),
+          hoja('H8', 'AHORRO', 'HORARIO', 'SOLO_CONECTADOS', false, 30, true, 'La energía alcanza para la luz de esta noche, pero no para otro celular. Los que ya están conectados terminan de cargar.'),
           nodo('N9', '¿Falta energía aun sin lámpara ni celulares?', deficitSinLampara,
-            hoja('H10', 'AHORRO', 'APAGAR', 'BLOQUEADO', false, 60, true, 'La batería no alcanza ni para la luz. Se apaga todo para no llegar al corte.'),
-            hoja('H9', 'AHORRO', 'HORARIO', 'BLOQUEADO', false, 30, true, 'Con este consumo la batería no llega al amanecer. Se corta el USB y queda solo la luz.')))))));
+            hoja('H10', 'AHORRO', 'APAGAR', 'BLOQUEADO', false, 60, true, 'La batería no alcanza ni para la luz. Se apaga todo para que no se descargue por completo.'),
+            hoja('H9', 'AHORRO', 'HORARIO', 'BLOQUEADO', false, 30, true, 'Con este consumo, la batería no llega hasta mañana. Se apaga la carga de celulares y queda solo la luz.')))))));
 
 // Recorre el árbol y aplica las restricciones duras al final (igual que decidir() en arbol.py).
 export function decidir(e, p = PARAMETROS, modoPrevio = null) {
@@ -81,7 +81,7 @@ export function decidir(e, p = PARAMETROS, modoPrevio = null) {
     r = s ? r.si : r.no;
   }
   let aceptar = r.aceptar_celular, texto = r.texto;
-  if (aceptar && (e.celulares || 0) >= p.puertos_usb) { aceptar = false; texto += ' Los dos puertos USB están ocupados.'; }
+  if (aceptar && (e.celulares || 0) >= p.puertos_usb) { aceptar = false; texto += ' Pero ahora los dos puertos de carga están ocupados.'; }
   if (!e.pedido_celular) aceptar = false;
   const hablar = r.hablar || (modoPrevio !== null && modoPrevio !== r.modo);
   return {

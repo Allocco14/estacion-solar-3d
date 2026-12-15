@@ -36,7 +36,7 @@
   <div class="eyebrow"><b>DSE 2026-2</b> · Clase 19 · Diseño de la solución</div>
   <h1>Documento de requerimientos</h1>
   <p class="lede">Sistema portátil inteligente de energía solar para emergencias. A partir del diagrama de bloques detallado se listan las solicitudes, los requerimientos funcionales y no funcionales, las restricciones, los atributos de calidad y las historias de usuario. El tablero Kanban sale de las historias.</p>
-  <p class="small muted">Equipo: Ivy Sofía González Varela · José Luis Ocoró Banguera · Miguel Ángel López Pinto (Scrum Master) · Álvaro Chaves Ladino. Versión 1.1 · 5 de noviembre de 2026. Actualizada el 22 de noviembre: el agente es un árbol de decisión local, sin Gemini.</p>
+  <p class="small muted">Equipo: Ivy Sofía González Varela · José Luis Ocoró Banguera · Miguel Ángel López Pinto (Scrum Master) · Álvaro Chaves Ladino. Versión 1.1 · 5 de noviembre de 2026. Actualizada el 22 de noviembre (el agente es un árbol de decisión local, sin Gemini) y el 28 de noviembre (el panel real del kit es de 40 W).</p>
   <p class="noprint"><a class="btn primary" href="requerimientos.pdf">Descargar PDF <span class="arr" aria-hidden="true">↓</span></a></p>
   <ol class="indice noprint" aria-label="Contenido">
     <li class="head" aria-hidden="true"><span class="n">#</span><span class="t">Sección</span><span class="c">Códigos</span><span class="q">Cant.</span></li>
@@ -54,10 +54,10 @@
 
 <!-- ================================================================ -->
 <h2 id="arquitectura" class="keep"><span class="num">01</span>Diagrama de bloques detallado</h2>
-<p>Es la arquitectura que acordó el equipo el 4 de noviembre de 2026. La <b>Raspberry Pi Zero 2 W</b> es el único cómputo: el STM32 salió del diseño. El panel es de 20 W en un seguidor de un eje, el agente decide con un árbol de decisión que corre en la Pi, sin internet, y una bocina le da voz. El 22 de noviembre se quitó Gemini, que antes consultaba el agente, para ahorrar energía. Como la Pi no tiene entradas analógicas ni salida de audio, se agregan un <b>ADS1115</b> y un <b>MAX98357A</b>. Son los dos diagramas que acordó el equipo: el de hardware (qué está conectado con qué y por dónde va la energía) y el de flujo de información (qué pasa con cada dato hasta que el panel se mueve, una carga se apaga o el agente habla).</p>
+<p>Es la arquitectura que acordó el equipo el 4 de noviembre de 2026. La <b>Raspberry Pi Zero 2 W</b> es el único cómputo: el STM32 salió del diseño. El panel es de 40 W (el que trae el kit) en un seguidor de un eje, el agente decide con un árbol de decisión que corre en la Pi, sin internet, y una bocina le da voz. El 22 de noviembre se quitó Gemini, que antes consultaba el agente, para ahorrar energía. Como la Pi no tiene entradas analógicas ni salida de audio, se agregan un <b>ADS1115</b> y un <b>MAX98357A</b>. Son los dos diagramas que acordó el equipo: el de hardware (qué está conectado con qué y por dónde va la energía) y el de flujo de información (qué pasa con cada dato hasta que el panel se mueve, una carga se apaga o el agente habla).</p>
 <h3 class="keep">Hardware</h3>
 <div class="dgwrap">
-<svg class="dg" viewBox="0 0 1040 590" role="img" aria-label="Diagrama de hardware: el panel de 12 V y 20 W carga la batería a través del controlador y el fusible; el bus de 12 V alimenta tres relés y dos step-down; la Raspberry Pi Zero 2 W es el único cómputo: lee las LDR y el potenciómetro por un ADS1115, el INA226 por I²C y la temperatura por 1-Wire; mueve el servo, controla los relés, muestra en la LCD y habla por un amplificador I²S y una bocina; sirve el dashboard al celular por WiFi local, sin internet.">
+<svg class="dg" viewBox="0 0 1040 590" role="img" aria-label="Diagrama de hardware: el panel de 12 V y 40 W carga la batería a través del controlador y el fusible; el bus de 12 V alimenta tres relés y dos step-down; la Raspberry Pi Zero 2 W es el único cómputo: lee las LDR y el potenciómetro por un ADS1115, el INA226 por I²C y la temperatura por 1-Wire; mueve el servo, controla los relés, muestra en la LCD y habla por un amplificador I²S y una bocina; sirve el dashboard al celular por WiFi local, sin internet.">
   <defs>
     <marker id="h-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker>
     <marker id="h-ahp" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="mk-p" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -66,7 +66,7 @@
   <rect class="bound" x="20" y="28" width="785" height="545" rx="8"/>
   <text class="zl" x="34" y="47">DENTRO DEL DISPOSITIVO</text>
   <text class="zl" x="840" y="232">FUERA DEL DISPOSITIVO</text>
-  <rect class="box" x="40" y="60" width="130" height="50" rx="4"/><text class="t" x="105" y="81">Panel 12 V</text><text class="s" x="105" y="98">20 W · 1 eje</text>
+  <rect class="box" x="40" y="60" width="130" height="50" rx="4"/><text class="t" x="105" y="81">Panel 12 V</text><text class="s" x="105" y="98">40 W · 1 eje</text>
   <rect class="box" x="200" y="60" width="140" height="50" rx="4"/><text class="t" x="270" y="81">Controlador de carga</text><text class="s" x="270" y="98">kit del curso</text>
   <rect class="box" x="370" y="60" width="80" height="50" rx="4"/><text class="t" x="410" y="81">Fusible</text><text class="s" x="410" y="98">10 A</text>
   <rect class="box" x="480" y="60" width="130" height="50" rx="4"/><text class="t" x="545" y="81">Batería AGM</text><text class="s" x="545" y="98">12 V · 7 Ah</text>
@@ -245,7 +245,7 @@
 <p>Un requerimiento funcional es un comportamiento del sistema que el usuario puede ver. La <b>importancia</b> ordena el desarrollo: primero va lo que protege la batería y a las personas.</p>
 
 <div class="ficha k-func"><div class="fh"><span class="code">REQ 001</span><span class="name">Carga solar de la batería</span><span class="tag t-alta">ALTA</span></div>
-  <div class="sec"><span class="lbl">Descripción</span>El sistema carga la batería AGM de 12 V con el panel de 20 W a través del controlador PWM del kit, y reporta si está cargando.</div>
+  <div class="sec"><span class="lbl">Descripción</span>El sistema carga la batería AGM de 12 V con el panel de 40 W a través del controlador PWM del kit, y reporta si está cargando.</div>
   <div class="sec"><span class="lbl">Características</span><ul>
     <li>El controlador del kit se configura con el perfil AGM.</li>
     <li>Hay carga cuando la corriente neta de la batería, medida por el INA226, es positiva.</li>
@@ -398,8 +398,8 @@
 <div class="ficha k-nf"><div class="fh"><span class="code">REQNF 001</span><span class="name">Autonomía y balance de energía</span></div>
   <div class="sec"><span class="lbl">Descripción</span>Con la batería llena y sin sol, el sistema da una noche de luz y mantiene la Pi encendida.</div>
   <div class="sec"><span class="lbl">Características</span><ul>
-    <li>La batería tiene 84 Wh nominales; quedan unos 40 Wh útiles si no se descarga por debajo del 50 %. El panel da 60–80 Wh/día con ~4 h de sol pico, antes de pérdidas.</li>
-    <li>La Pi siempre encendida con Wi-Fi gasta unos 24 Wh/día, cerca de un tercio de lo que produce el panel.</li>
+    <li>La batería tiene 84 Wh nominales; quedan unos 40 Wh útiles si no se descarga por debajo del 50 %. El panel da 120–160 Wh/día con ~4 h de sol pico, antes de pérdidas; con el controlador PWM trabaja al voltaje de la batería, así que lo realista es el extremo bajo.</li>
+    <li>La Pi siempre encendida con Wi-Fi gasta unos 24 Wh/día, cerca de una sexta parte de lo que produce el panel.</li>
     <li><span class="tag t-info">META</span> 4 h de lámpara (18–22 h) y la Pi encendida toda la noche sin que actúe el corte. Los celulares se atienden según lo que diga el agente.</li></ul></div>
   <div class="sec"><span class="lbl">Objetivo</span>Cubrir la noche de un apagón. Las cifras son estimaciones, y el balance se cierra midiendo con el INA226.</div>
   <div class="sec"><span class="lbl">Solicitudes asociadas</span><span class="sols">SOL 001 · SOL 002 · SOL 019</span></div>
@@ -484,10 +484,10 @@
   <div class="sec"><span class="lbl">Solicitudes asociadas</span><span class="sols">SOL 013 · SOL 016</span></div>
 </div>
 
-<div class="ficha k-rest"><div class="fh"><span class="code">REST 004</span><span class="name">Batería AGM y un panel de 20 W</span></div>
-  <div class="sec"><span class="lbl">Descripción</span>La batería es una AGM de 12 V 7 Ah y se carga con un solo panel de 20 W.</div>
+<div class="ficha k-rest"><div class="fh"><span class="code">REST 004</span><span class="name">Batería AGM y un panel de 40 W</span></div>
+  <div class="sec"><span class="lbl">Descripción</span>La batería es una AGM de 12 V 7 Ah y se carga con un solo panel de 40 W (OSDA ODA-040W18P: Vmp 18,23 V, Imp 2,20 A, Isc 2,40 A).</div>
   <div class="sec"><span class="lbl">Características</span><ul>
-    <li>El panel da ~1,1 A, dentro de lo que suele aceptar la AGM de 7 Ah (~2,1 A; se confirma en su etiqueta).</li>
+    <li>Mientras carga a fondo, el controlador PWM le pasa a la batería casi toda la corriente del panel (hasta 2,4 A). Eso queda en el límite de lo que suele aceptar la AGM de 7 Ah (~2,1 A de corriente inicial; se confirma en su etiqueta). Si la etiqueta lo prohíbe, se usa una AGM de 9–12 Ah.</li>
     <li>Si el kit trae una batería de litio o un controlador MPPT, cambian el perfil de carga y la protección (BMS).</li></ul></div>
   <div class="sec"><span class="lbl">Objetivo</span>Cargar sin dañar la batería.</div>
   <div class="sec"><span class="lbl">Solicitudes asociadas</span><span class="sols">SOL 003 · SOL 005</span></div>
@@ -534,7 +534,7 @@
 <div class="ficha k-rest"><div class="fh"><span class="code">REST 009</span><span class="name">Agente sin conexión a internet</span></div>
   <div class="sec"><span class="lbl">Descripción</span>El agente no consulta servicios en internet, para no gastar energía en conexiones.</div>
   <div class="sec"><span class="lbl">Características</span><ul>
-    <li>Se descartó Gemini el 22 de noviembre de 2026: consultarlo obligaba a mantener el Wi-Fi conectado a internet en una Pi que ya gasta cerca de un tercio de lo que da el panel.</li>
+    <li>Se descartó Gemini el 22 de noviembre de 2026: consultarlo obligaba a mantener el Wi-Fi conectado a internet en una Pi que, siempre encendida, ya gasta una parte de lo que da el panel.</li>
     <li>El Wi-Fi queda solo para el dashboard local, por hotspot.</li></ul></div>
   <div class="sec"><span class="lbl">Objetivo</span>Que la energía llegue a las cargas, no a las conexiones.</div>
   <div class="sec"><span class="lbl">Solicitudes asociadas</span><span class="sols">SOL 024</span></div>
